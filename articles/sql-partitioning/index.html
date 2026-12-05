@@ -106,6 +106,10 @@ SHOW INDEX FROM customers;</code></pre>
             rows from 2021 into the next.
              We can change the partition location and save data in other disk or location. Using 'innodb_directories' the
              location can be specified.</p>
+        <figure class="article-figure">
+          <img src="partitioning-animation.gif" alt="Animation showing a date-range query scanning only the matching year partition instead of the full table" width="900" loading="lazy" decoding="async">
+          <figcaption>Range partitioning routes the date filter to the matching partition, so the query skips the other years.</figcaption>
+        </figure>
         <p>I kept this to RANGE partitioning because that is what the date question needs. MySQL has other partition types, listed in its manual.</p>
 <pre><code>CREATE TABLE customers_partitioned (
   `Index`             int  DEFAULT NULL,
