@@ -54,7 +54,9 @@
         <header class="article-head">
           <p class="kicker">Article · Nov 2026 · MySQL · Performance</p>
           <h1 class="article-title">SQL Partitioning: Splitting a Table by Date</h1>
-          <p class="subtitle">A query over one year of dates took 2.7 seconds on a 600,000-row table. An index left the time where it was. Range partitioning took it to 344 milliseconds. Each step has its EXPLAIN output.</p>
+          <p class="subtitle">A query to find data for past 2 year took 2.7 seconds on a 600,000-row table. On Query Tuning ,Indexing 
+            didn't help. So we did Partitioning and it took 344 milliseconds.
+            </p>
           <div class="article-meta">
             <img class="avatar" src="../../assets/img/suchet-avatar.webp" alt="" width="200" height="200" decoding="async">
             <div class="byline">
@@ -69,7 +71,8 @@
         </header>
 
         <h2>The Question</h2>
-        <p>Picture a table of customers that goes back to 1990. Most questions ask about one year. How many customers signed up in 2026, for instance. The database walks through every older row to answer, and those older rows are the ones nobody reads anymore.</p>
+        <p>Picture a table that has records going back to 1990. Most questions ask about one year. How many customers signed up in 2026, for instance. 
+          The database need to go through every older row to answer, and those older rows are the ones nobody reads anymore.</p>
         <p>Tuning the query covers a lot of that. Sometimes tuning runs out of room and the table layout has to change.</p>
         <p>Before splitting anything, I want to see how far a plain query can go. Partitioning costs work to set up and more work to live with. If a better query or an index fixes the slowdown, that is the cheaper fix.</p>
         <p>For the example I used a customers table with 600,000 rows and a <code>Subscription Date</code> column. The question is the same one the application asks: pull every customer who subscribed in 2021.</p>
@@ -78,13 +81,13 @@ FROM customers
 WHERE `Subscription Date` &gt;= '2021-01-01'
   AND `Subscription Date` &lt;  '2022-01-01';</code></pre>
 
-        <h2>The Baseline</h2>
+        <h2>1. The Baseline</h2>
         <p>The first run had no index on the date column. EXPLAIN ANALYZE reported this:</p>
 <pre><code>-&gt; Filter: ((customers.`Subscription Date` &gt;= '2021-01-01') and (customers.`Subscription Date` &lt; '2022-01-01'))  (cost=66889 rows=65927) (actual time=0.0508..2696 rows=248316 loops=1)
     -&gt; Table scan on customers  (cost=66889 rows=593461) (actual time=0.0451..2066 rows=600000 loops=1)</code></pre>
         <p>The scan touched all 600,000 rows and took 2.7 seconds. The filter kept 248,316 of them.</p>
 
-        <h2>The Index</h2>
+        <h2>2. The Index</h2>
         <p>The obvious next move is an index on the column in the WHERE clause.</p>
 <pre><code>CREATE INDEX idx_subscription_date
   ON customers (`Subscription Date`);
@@ -98,7 +101,11 @@ SHOW INDEX FROM customers;</code></pre>
         <p>An index still helps when a query asks for one date and the match set is small.</p>
 
         <h2>Range Partitioning</h2>
-        <p>Partitioning splits one logical table into smaller physical pieces. Range partitioning divides them by a value in a column, and dates are the common choice. Rows from 2020 go into one piece, rows from 2021 into the next. MySQL still presents the whole thing as one table when you query it.</p>
+        <p>Partitioning splits one logical table into smaller physical pieces. Range partitioning divides them by a value in a column,
+           and dates are the common choice. Rows from 2020 go into one piece,
+            rows from 2021 into the next.
+             We can change the partition location and save data in other disk or location. Using 'innodb_directories' the
+             location can be specified.</p>
         <p>I kept this to RANGE partitioning because that is what the date question needs. MySQL has other partition types, listed in its manual.</p>
 <pre><code>CREATE TABLE customers_partitioned (
   `Index`             int  DEFAULT NULL,
@@ -129,18 +136,6 @@ WHERE `Subscription Date` &gt;= '2021-01-01'
         <p>MySQL used the date range to skip partitions. Rows outside 2021 could not match, so only <code>p2021</code> was read. Skipping partitions like this is called pruning.</p>
         <p>An index points at rows. It has no information about which physical chunk of the table holds them. Partition boundaries give the optimiser that information.</p>
 
-        <h2>Write the Range So It Can Prune</h2>
-        <p>The way the date condition is written decides whether pruning happens. Run a plain EXPLAIN and look at the <code>partitions</code> column. This version looks harmless:</p>
-<pre><code>EXPLAIN
-SELECT * FROM customers_partitioned
-WHERE YEAR(`Subscription Date`) = 2021;</code></pre>
-        <p>It returns the right rows and the partitions column lists all four partitions. Wrapping the column in <code>YEAR()</code> hides the raw value from the optimiser, so it cannot match the condition against the partition boundaries.</p>
-        <p>Write the range against the bare column instead:</p>
-<pre><code>EXPLAIN
-SELECT * FROM customers_partitioned
-WHERE `Subscription Date` &gt;= '2021-01-01'
-  AND `Subscription Date` &lt;  '2022-01-01';</code></pre>
-        <p>The partitions column now names <code>p2021</code> alone. The optimiser can see the boundaries and drop the rest. The second bound is exclusive, so the first day of 2022 stays out of the result.</p>
 
         <h2>Before You Partition</h2>
         <p>Partitioning solved this query and the original rows stayed intact. It adds work too. The partition key has to match the way the data is queried, otherwise nothing prunes. New years need new partitions added to the list.</p>
