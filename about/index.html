@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body>
+<body class="page-about">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
@@ -25,6 +25,7 @@
       <span class="brand-text">Suchet <span class="brand-surname">Kapoor</span><small>Backend &amp; systems</small></span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a href="../">Home</a>
       <a href="../#writing">Writing</a>
       <a href="./" aria-current="page">About</a>
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
@@ -35,13 +36,12 @@
   </div>
 </header>
 
-<main class="about-main" id="main">
+<main class="about-main" id="main" tabindex="-1">
 
   <header class="page-head page-head--split">
     <div class="page-head-copy">
-      <p class="label">About</p>
-      <h1>Hi, I'm Suchet. I make systems faster — and easier to trust.</h1>
-      <p class="lead">Software engineer in Bangalore. I build backend services in Java and Spring Boot, ship them on AWS, and increasingly teach AI agents to do the grunt work. Performance and reliability are features, not afterthoughts.</p>
+      <h1>About me</h1>
+      <p class="lead">I make systems faster — and easier to trust. I'm a software engineer in Bangalore. I build backend services in Java and Spring Boot, ship them on AWS, and increasingly teach AI agents to do the grunt work. Performance and reliability are features, not afterthoughts.</p>
       <ul class="quick-facts">
         <li><b>Bangalore</b>, India</li>
         <li><b>Java 21</b> · Spring Boot</li>
@@ -58,7 +58,6 @@
   </header>
 
   <section class="section">
-    <p class="label">01 / Intent</p>
     <h2 class="section-title">The intent behind my work</h2>
     <div class="prose">
       <p>For the last three years I've been building and maintaining enterprise full-stack services — the kind of systems where “it works on my machine” is never the finish line. I've built backend functionality from scratch across business modules like HR, Finance and Payments, and contributed end-to-end on consumer products.</p>
@@ -69,8 +68,7 @@
   </section>
 
   <section class="section">
-    <p class="label">02 / Experience</p>
-    <h2 class="section-title">Where I've worked</h2>
+    <h2 class="section-title">Experience</h2>
     <ol class="timeline">
       <li>
         <div class="tl-when">2025 → now</div>
@@ -104,8 +102,7 @@
   </section>
 
   <section class="section">
-    <p class="label">03 / Highlights</p>
-    <h2 class="section-title">Things I'm proud of</h2>
+    <h2 class="section-title">Highlights</h2>
     <div class="stat-grid">
       <div class="stat hl">
         <b>~5 ms</b>
@@ -127,8 +124,7 @@
   </section>
 
   <section class="section" id="projects">
-    <p class="label">04 / Projects</p>
-    <h2 class="section-title">Things I've built</h2>
+    <h2 class="section-title">Projects</h2>
     <div class="project-card">
       <div class="project-head">
         <div>
@@ -156,8 +152,7 @@
   </section>
 
   <section class="section">
-    <p class="label">05 / Stack</p>
-    <h2 class="section-title">What I work with</h2>
+    <h2 class="section-title">Skills</h2>
     <div class="skill-grid">
       <div class="skill"><b>Backend</b><p>Java 21, Spring Boot, Spring MVC, REST APIs, OData, microservices, JPA/Hibernate, design patterns</p></div>
       <div class="skill"><b>Data</b><p>SQL, MySQL, PostgreSQL, query optimisation, connection pooling</p></div>
@@ -169,7 +164,6 @@
   </section>
 
   <section class="section">
-    <p class="label">06 / Contact</p>
     <div class="cta">
       <div>
         <h2>Say hi.</h2>
@@ -185,30 +179,15 @@
 
 </main>
 
-<footer class="site-foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="../">
-        <span class="brand-mark" aria-hidden="true">SK</span>
-        <span class="brand-text">Suchet <span class="brand-surname">Kapoor</span><small>Backend &amp; systems</small></span>
-      </a>
-      <p>Backend engineer writing about the machinery underneath — databases, processors and the cloud.</p>
-    </div>
-    <div class="foot-col">
-      <h2>Explore</h2>
-      <a href="../#writing">Writing</a>
-      <a href="./">About</a>
-      <a href="mailto:suchetkapoor26@gmail.com">Email</a>
-    </div>
-    <div class="foot-col">
-      <h2>Elsewhere</h2>
-      <a href="https://github.com/suchet-kapoor" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
+<footer class="site-foot compact-foot">
   <div class="foot-bottom">
     <span>© <span data-year>2026</span> Suchet Kapoor</span>
-    <span>Built with plain HTML, CSS &amp; JS — no build step</span>
+    <nav aria-label="Footer">
+      <a href="../#writing">Writing</a>
+      <a href="./" aria-current="page">About</a>
+      <a href="https://github.com/suchet-kapoor" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
   </div>
 </footer>
 
