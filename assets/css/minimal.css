@@ -1,0 +1,46 @@
+/* Quiet shared foundation; illustration colours remain in base.css. */
+:root{--container:800px;--accent:#b9cbe4;--mut:#9ba4b1}
+:root[data-theme="light"]{--accent:#315a8a;--mut:#596575}
+body{background:var(--bg);line-height:1.75}
+a{text-underline-offset:4px}
+.site-head{position:static;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.head-in{height:auto;min-height:100px;padding:24px 20px;gap:12px 24px;flex-wrap:wrap}
+.brand{font-size:1.05rem;font-weight:600;letter-spacing:-.025em}
+.brand-mark,.brand-text small{display:none}
+.brand-surname{display:inline}
+.nav{gap:8px;flex-wrap:wrap}
+.nav a{min-height:44px;padding:8px 4px;border-radius:0;font-size:.875rem;font-weight:400}
+.nav a:hover,.nav a[aria-current="page"]{background:transparent;color:var(--fg);text-decoration:underline;text-underline-offset:6px}
+.theme-btn{width:44px;height:44px;margin:0;border:0;border-radius:6px;background:transparent;color:var(--mut)}
+.theme-btn:hover{background:var(--surface);color:var(--fg)}
+.theme-btn .icon-sun{display:block}
+.theme-btn .icon-moon{display:none}
+:root[data-theme="light"] .theme-btn .icon-sun{display:none}
+:root[data-theme="light"] .theme-btn .icon-moon{display:block}
+.page-home .intro{padding:32px 0 44px}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:32px;align-items:start}
+.intro h1{margin:0 0 18px;font-size:1.5rem;line-height:1.3;letter-spacing:-.025em;font-weight:600}
+.intro p{margin:0 0 16px;color:var(--fg-dim);font-size:1rem;line-height:1.8}
+.intro p:last-child{margin-bottom:0}
+.intro strong{color:var(--fg);font-weight:600}
+.intro .intro-role,.intro .intro-meta{font-size:.875rem;color:var(--mut)}
+.intro-avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin-top:4px}
+.contact-links{display:flex;flex-wrap:wrap;gap:0 20px;margin:8px 0 16px;padding:0;list-style:none}
+.contact-links a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.875rem;text-decoration:none}
+.contact-links a:hover{text-decoration:underline}
+.intro .intro-latest{margin-top:20px;font-size:.875rem;color:var(--mut)}
+.intro-latest a{color:var(--fg-dim)}
+@media(max-width:520px){
+  .head-in{min-height:0;padding:20px 16px 8px;gap:8px 20px}
+  .head-in .brand{flex-basis:100%}
+  .nav{gap:16px}
+  .nav a{padding:8px 0}
+  .page-home .intro{padding:28px 0 32px}
+  .intro-grid{grid-template-columns:minmax(0,1fr) 72px;gap:16px}
+  .intro-avatar{width:72px;height:72px}
+  .intro-copy{display:contents}
+  .intro h1{grid-column:1;grid-row:1;margin:0;align-self:center;font-size:1.35rem}
+  .intro-avatar{grid-column:2;grid-row:1;margin:0}
+  .intro-copy > :not(h1){grid-column:1/-1;margin-bottom:0}
+  .intro .intro-latest{margin-top:4px}
+}
