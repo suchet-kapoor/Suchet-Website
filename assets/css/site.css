@@ -1,3 +1,4 @@
 /* Existing components are preserved in base.css; page refreshes load afterwards. */
 @import url("./base.css");
 @import url("./minimal.css");
+@import url("./home.css");

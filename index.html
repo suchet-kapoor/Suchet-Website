@@ -63,10 +63,9 @@
     <div class="container">
       <header class="section-head">
         <div>
-          <p class="label">01 / Writing</p>
-          <h2 class="section-title">Latest writing</h2>
+          <h2 class="section-title">Writing</h2>
         </div>
-        <p class="section-note">Visual explainers. No fluff.</p>
+        <p class="section-note">Notes on databases, processors and the cloud.</p>
       </header>
 
       <div class="post-list">
@@ -82,15 +81,7 @@
             </div>
             <h3><a href="articles/sql-partitioning/">SQL Partitioning: Splitting a Table by Date</a></h3>
             <p class="summary">A date-range query took 2.7 seconds on a 600,000-row table. An index left the time where it was. Range partitioning took it to 344 milliseconds, with the EXPLAIN output at each step.</p>
-            <div class="post-tags">
-              <span class="tag">Database</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Performance</span>
-            </div>
           </div>
-          <span class="post-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
         </article>
 
         <article class="post-card">
@@ -104,15 +95,7 @@
             </div>
             <h3><a href="articles/database-series-1/">Data Types: Integers, Decimals and Strings</a></h3>
             <p class="summary">MySQL has no Boolean type, and <code>DECIMAL(10,2)</code> is a budget of ten digits — not &ldquo;ten point two&rdquo;. Chapter 1 of a database series, from <code>TINYINT</code> to <code>LONGTEXT</code>.</p>
-            <div class="post-tags">
-              <span class="tag">Database</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Fundamentals</span>
-            </div>
           </div>
-          <span class="post-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
         </article>
 
         <article class="post-card">
@@ -126,15 +109,7 @@
             </div>
             <h3><a href="articles/arm-vs-x86/">ARM vs x64: How they work with databases?</a></h3>
             <p class="summary">Why ARM won the data centre on cost and efficiency while x64 still wins the single-thread race — with interactive illustrations that run as you read.</p>
-            <div class="post-tags">
-              <span class="tag">Engineering</span>
-              <span class="tag">Database</span>
-              <span class="tag">Hardware</span>
-            </div>
           </div>
-          <span class="post-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
         </article>
 
         <article class="post-card">
@@ -148,15 +123,7 @@
             </div>
             <h3><a href="articles/connection-pools/">Connection Pools: How Big Should Your Pool Be?</a></h3>
             <p class="summary">Ten thousand users, fifteen thousand queries, one database. The right pool size is smaller than you think — here's the arithmetic, benchmark included.</p>
-            <div class="post-tags">
-              <span class="tag">Engineering</span>
-              <span class="tag">Database</span>
-              <span class="tag">Performance</span>
-            </div>
           </div>
-          <span class="post-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </span>
         </article>
 
       </div>
@@ -166,8 +133,7 @@
   <section class="section" id="about">
     <div class="container about-grid">
       <div class="about-copy">
-        <p class="label">02 / About</p>
-        <h2 class="section-title">Engineer first, explainer by habit.</h2>
+        <h2 class="section-title">About</h2>
         <p>I've spent the last three years building enterprise full-stack services — HR, finance and payments modules, plus Amazon Ring's live view &amp; detection experience. The part I care most about is the <b>observable kind</b> of engineering: queries that get faster, memory that stops leaking, code paths that stop being bottlenecks.</p>
         <p>Lately I'm going deep on <b>agentic AI</b> — Claude, Copilot, MCP and custom agents — wiring them into real development, logging and testing loops, not just treating them as a demo.</p>
         <p>Outside work I build small, complete systems for the craft of it. My latest is a <b>URL shortener</b> — a Java 21 and Spring Boot API that mints collision-safe short codes and redirects in a single hop, with MySQL under the hood.</p>
@@ -176,72 +142,36 @@
           <a class="text-link" href="about/">More about me →</a>
         </div>
       </div>
-      <div class="about-panel">
-        <p class="panel-title">Toolbox</p>
-        <div class="chips">
-          <span class="chip">Java 21</span>
-          <span class="chip">Spring Boot</span>
-          <span class="chip">AWS</span>
-          <span class="chip">PostgreSQL</span>
-          <span class="chip">MySQL</span>
-          <span class="chip">Docker</span>
-          <span class="chip">GitHub Actions</span>
-          <span class="chip">Claude</span>
-          <span class="chip">MCP</span>
-        </div>
-        <p class="panel-title">Currently exploring</p>
-        <div class="chips">
-          <span class="chip">Agentic AI</span>
-          <span class="chip">Systems performance</span>
-          <span class="chip">ARM in the cloud</span>
-        </div>
-      </div>
+      <dl class="toolbox">
+        <div><dt>Tools</dt><dd>Java 21, Spring Boot, AWS, PostgreSQL, MySQL, Docker, GitHub Actions, Claude, MCP</dd></div>
+        <div><dt>Exploring</dt><dd>Agentic AI, systems performance, ARM in the cloud</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="section" id="contact">
     <div class="container">
-      <div class="cta">
-        <div>
-          <p class="label">03 / Contact</p>
-          <h2>Let's talk systems.</h2>
-          <p>Open to interesting backend and systems problems, and good conversations about databases, agents or hardware.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="mailto:suchetkapoor26@gmail.com">Email me</a>
-          <a class="btn btn-ghost" href="https://github.com/suchet-kapoor" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn-ghost" href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+      <h2 class="section-title">Get in touch</h2>
+      <p>Open to interesting backend and systems problems, and good conversations about databases, agents or hardware.</p>
+      <ul class="contact-links" aria-label="Contact options">
+        <li><a href="mailto:suchetkapoor26@gmail.com">Email me</a></li>
+        <li><a href="https://github.com/suchet-kapoor" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+      </ul>
     </div>
   </section>
 
 </main>
 
-<footer class="site-foot">
-  <div class="foot-in">
-    <div class="foot-brand">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true">SK</span>
-        <span class="brand-text">Suchet <span class="brand-surname">Kapoor</span><small>Backend &amp; systems</small></span>
-      </a>
-      <p>Backend engineer writing about the machinery underneath — databases, processors and the cloud.</p>
-    </div>
-    <div class="foot-col">
-      <h2>Explore</h2>
-      <a href="#writing">Writing</a>
-      <a href="about/">About</a>
-      <a href="mailto:suchetkapoor26@gmail.com">Email</a>
-    </div>
-    <div class="foot-col">
-      <h2>Elsewhere</h2>
-      <a href="https://github.com/suchet-kapoor" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
+<footer class="site-foot compact-foot">
   <div class="foot-bottom">
     <span>© <span data-year>2026</span> Suchet Kapoor</span>
-    <span>Built with plain HTML, CSS &amp; JS — no build step</span>
+    <nav aria-label="Footer">
+      <a href="#writing">Writing</a>
+      <a href="about/">About</a>
+      <a href="https://github.com/suchet-kapoor" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/suchetkapoor29/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
   </div>
 </footer>
 
